@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:html, body { min-height: 100%; }
+body { background: #f8fafc; color: #0f172a; }
+.print-form,
+.board-print-only { display: none; }
+@media (max-height: 520px) {
+  .scrutiny-doc-help,
+  .scrutiny-offline-warning { display: none !important; }
+  .scrutiny-doc-tools form { margin-bottom: 0.25rem !important; padding: 0.375rem !important; }
+  .scrutiny-doc-tools form label { display: none !important; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  .no-print { display: none !important; }
+  .print-main { margin-left: 0 !important; }
+  .print-page { display: block !important; }
+  .screen-form { display: none !important; }
+  html,
+  body { background: #f1f5f9 !important; }
+  .print-form {
+    display: block !important;
+    box-sizing: border-box;
+    width: 100%;
+    color: #17304f !important;
+    font-family: Arial, sans-serif;
+    font-size: 7.2pt;
+    line-height: 1.12;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5mm;
+    min-height: 21mm;
+    padding: 3mm 5mm;
+    border-radius: 3mm;
+    background: #142c4d !important;
+    color: #fff !important;
+  }
+  .print-brand h1 { margin: 0; color: #fff; font-size: 16pt; font-weight: 700; letter-spacing: 0.4mm; }
+  .print-brand p { margin: 1mm 0 0; color: #d7e3f2; font-size: 7pt; letter-spacing: 0.1mm; text-transform: uppercase; }
+  .print-date {
+    display: grid;
+    gap: 0.8mm;
+    min-width: 27mm;
+    border: 0.25mm solid #d5deea;
+    border-radius: 2mm;
+    padding: 2mm 3mm;
+    background: #fff !important;
+    color: #17304f !important;
+  }
+  .print-date b { color: #64748b; font-size: 6pt; text-transform: uppercase; }
+  .print-date strong { color: #17304f; font-size: 9pt; }
+  .print-subheader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4mm;
+    min-height: 8mm;
+    padding: 1mm 3mm;
+    color: #17304f;
+    font-size: 8pt;
+  }
+  .print-subheader > strong { overflow-wrap: anywhere; }
+  .print-tracking { display: flex; flex: 0 0 auto; gap: 3mm; color: #64748b; font-size: 6.5pt; }
+  .print-tracking span + span::before { content: "•"; margin-right: 3mm; }
+  .print-sections { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2mm; }
+  .print-associate {
+    overflow: hidden;
+    border: 0.35mm solid #93c5fd;
+    border-radius: 2.5mm;
+    background: #eaf4ff !important;
+  }
+  .print-associate h2 {
+    margin: 0;
+    padding: 1.5mm 3mm 0.8mm;
+    color: #1d6eac;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .print-associate-fields { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: 3mm; padding: 1mm 3mm 2mm; }
+  .print-associate-fields-single { grid-template-columns: minmax(0, 1fr); }
+  .print-associate-name,
+  .print-associate-mobile { display: grid; align-content: center; gap: 1mm; min-width: 0; }
+  .print-associate-name span,
+  .print-associate-mobile span { color: #64748b; font-size: 6pt; font-weight: 700; text-transform: uppercase; }
+  .print-associate-name strong,
+  .print-associate-mobile strong { overflow-wrap: anywhere; font-size: 12pt; font-weight: 700; }
+  .print-associate-mobile { min-height: 15mm; padding: 2mm 3mm; border-radius: 2mm; background: #1d6eac !important; color: #fff !important; }
+  .print-associate-mobile span,
+  .print-associate-mobile strong { color: #fff !important; }
+  .print-section {
+    min-width: 0;
+    overflow: hidden;
+    border: 0.3mm solid #d7e2ee;
+    border-radius: 2.5mm;
+    background: #fff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-section h2 {
+    margin: 0;
+    padding: 1.4mm 3mm;
+    background: #eaf2fa !important;
+    color: #17304f;
+    font-size: 7.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .print-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4mm; margin: 0; padding: 1mm 3mm 1.5mm; }
+  .print-field {
+    display: grid;
+    grid-template-columns: minmax(22mm, 37%) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1mm;
+    min-width: 0;
+    padding: 1.2mm 0;
+    border-bottom: 0.2mm solid #d7e2ee;
+  }
+  .print-field-wide { grid-column: 1 / -1; }
+  .print-field dt { min-width: 0; color: #718198; font-size: 6.3pt; font-weight: 600; }
+  .print-field dd { min-width: 0; margin: 0; overflow-wrap: anywhere; color: #17304f; font-size: 7pt; font-weight: 700; }
+  .print-field-mismatch { border-left: 1mm solid #dc2626 !important; padding-left: 1.2mm !important; background: #fef2f2 !important; }
+  .print-field-mismatch dt,
+  .print-field-mismatch dd { color: #b91c1c !important; }
+  .print-document-status { display: inline-block; min-width: 18mm; padding: 0.6mm 1.5mm; border: 0.25mm solid; border-radius: 1mm; font-size: 6.5pt; font-weight: 700; text-align: center; }
+  .print-document-status-received { border-color: #111827 !important; background: #111827 !important; color: #fff !important; }
+  .print-document-status-missing { border-color: #9ca3af !important; background: #e5e7eb !important; color: #374151 !important; }
+  .print-review-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8mm; margin: 0; padding: 1.5mm 2.5mm; list-style: none; }
+  .print-review-list li { min-width: 0; padding: 1mm 1.5mm; overflow-wrap: anywhere; border-radius: 1mm; background: #f1f5f9 !important; color: #475569; font-size: 6.5pt; }
+  .print-review-list li.print-review-flag { border-left: 1mm solid #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important; font-weight: 700; }
+  .print-document-list { margin: 0; padding: 1.5mm 3mm; color: #17304f; font-size: 7pt; }
+  .print-signatures { display: flex; justify-content: flex-end; gap: 8mm; }
+  .print-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; margin-top: 1.5mm; }
+  .print-copy-label { color: #718198; font-size: 5.5pt; white-space: nowrap; }
+  .print-signature { display: flex; width: 38mm; flex-direction: column; align-items: center; }
+  .print-signature img { display: block; max-width: 100%; max-height: 13mm; object-fit: contain; object-position: center bottom; }
+  .print-signature span { width: 100%; padding-top: 1.2mm; border-top: 0.25mm solid #94a3b8; color: #718198; text-align: center; font-size: 6pt; font-weight: 600; }
+  .board-screen { display: none !important; }
+  .board-print-only { display: block !important; }
+  .scrutiny-layout { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+  .print-page { height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; }
+}
